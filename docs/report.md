@@ -85,7 +85,7 @@ with `PWDEBUG=console`), on the elements of the exercise: search "dune", add it 
 
 Codegen did not produce a position-based (`nth`) or CSS-class locator for these elements, but two of its choices
 depend on the *state* of the page when it was recorded, which is the same kind of fragility.
-The screenshot of a real codegen session is in the list of manual screenshots at the end.
+The lab asks for the answer to this exercise, not for a screenshot of codegen, so no codegen window was captured.
 
 ### The three features I expected to be the hardest to test
 
@@ -206,9 +206,24 @@ Without `BUG` the same file passes (9 passed).
 
 ### 1.6 UI mode
 
-UI mode needs a display (screenshots to take on Windows: see the end). The better locators I adopted with the
-picker's engine are in the codegen table above (for example the card filtered by text instead of the
-"Add to cart" button that is only unique after a search).
+UI mode normally opens a window. Without a display I served it as a web page and drove it with a small script
+(`scripts/ui-mode-shots.mjs`):
+
+```bash
+npx playwright test --project=chromium --ui-host=127.0.0.1 --ui-port=9324     # UI mode over HTTP
+node scripts/ui-mode-shots.mjs
+```
+
+- [`task0-ui-mode.png`](evidence/task0-ui-mode.png): the test tree of UI mode.
+- [`task1-ui-mode-timeline.png`](evidence/task1-ui-mode-timeline.png): "search finds books by title and by
+  author" run in UI mode (passed). The `test.step`s "by title", "by author" and "no results" appear as groups. The
+  action `Fill "martin"` is selected, with the DOM snapshot (search box highlighted) and its source line.
+- [`task1-ui-mode-pick-locator.png`](evidence/task1-ui-mode-pick-locator.png): **Pick locator** on the search box
+  proposes `getByRole('searchbox', { name: 'Search books' })`, with its ARIA snapshot `- searchbox "Search books"`.
+
+That locator is better than the given `getByLabel('Search books')`: role + name is priority 1 and also checks that
+the field *is* a search box. I copied it into `ProductsPage.search` and added the test
+"search finds a book by its author" to `products.pom.spec.ts`.
 
 ### Questions
 
@@ -402,7 +417,8 @@ projects depend on it; if a test is run without its dependency (`--no-deps`), de
 `tests/pages/ProductsPage.ts` (given + `titles()`), `tests/pages/CheckoutPage.ts` (fields, `fill(values)`,
 `choose(shipping)`, `applyPromoCode(code)`, `submit()`, `total`, `expectOrderPlaced()`), `tests/fixtures.ts` with
 `productsPage` and `checkoutPage` (signed in, "The Hobbit" in the cart, on the checkout page).
-Rewritten tests: `products.pom.spec.ts` (sort low→high, in stock only, add to cart) and
+Rewritten tests: `products.pom.spec.ts` (sort low→high, in stock only, add to cart, and search by author with the
+locator from Pick locator) and
 `checkout.pom.spec.ts` (the happy path, and express + promo total) — 6 passed
 ([`task4-2-page-objects.txt`](evidence/task4-2-page-objects.txt)). The original versions stay in Task 1/2 files
 for comparison.
@@ -414,7 +430,7 @@ Four projects (`chromium`, `firefox`, `webkit`, `mobile` = Pixel 7), each depend
 order, API order flow (`npx playwright test --grep @smoke --project=chromium` → 8 passed incl. setup,
 [`task4-3-smoke.txt`](evidence/task4-3-smoke.txt)).
 
-**Results per project** (final suite: 66 tests per project + setup):
+**Results per project** (66 tests per project + setup at the time of the CI runs; the Pick-locator test added afterwards makes 67):
 
 | Project | Local WSL | Docker `v1.66.1-noble`, `CI=true` | CI (GitHub Actions) |
 |---|---|---|---|
@@ -637,19 +653,3 @@ config would read `baseURL: process.env.BASE_URL ?? 'http://localhost:3000'` and
    total, a correct login, placing an order, the API order flow. They cover the critical path of the shop (see,
    buy, pay) in ~13 s. In a pipeline the smoke suite runs first/on every commit and after each deployment: fast
    feedback that the build is usable, and a gate before the slower full suite (all browsers, visual tests).
-
----
-
-## Screenshots to take on Windows (need a display)
-
-| File | What to show | Status |
-|------|--------------|--------|
-| `docs/evidence/task0-codegen.png` | `npx playwright codegen http://localhost:3000` after searching "dune", adding it to the cart and opening the cart: the browser and the recorder window with the generated code | MANUAL_PENDING |
-| `docs/evidence/task0-ui-mode.png` | `npx playwright test --ui` with the test list | MANUAL_PENDING |
-| `docs/evidence/task1-ui-mode-timeline.png` | `npx playwright test tests/products.spec.ts --ui`: a test selected, a step selected in the timeline, the DOM snapshot | MANUAL_PENDING |
-| `docs/evidence/task1-ui-mode-pick-locator.png` | UI mode with the *Pick locator* button active, hovering the Dune card or the search box, the locator shown | MANUAL_PENDING |
-
-![codegen](evidence/task0-codegen.png)
-![UI mode](evidence/task0-ui-mode.png)
-![UI mode timeline](evidence/task1-ui-mode-timeline.png)
-![Pick locator](evidence/task1-ui-mode-pick-locator.png)
