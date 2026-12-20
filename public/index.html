@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiny Bookshop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a href="#/products" class="brand">Tiny Bookshop</a>
+    <nav aria-label="Main">
+      <a href="#/products">Books</a>
+      <a href="#/cart">Cart <span id="cart-count" data-testid="cart-count">0</span></a>
+      <button id="about-button" type="button">About</button>
+      <span id="user-area"></span>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+  <div id="toasts" role="status"></div>
+
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <h2 id="about-title">About Tiny Bookshop</h2>
+    <p>A toy website for practicing Playwright.</p>
+    <button id="about-close" type="button">Close</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+:root { font-family: system-ui, sans-serif; }
+body { margin: 0; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; padding: .75rem 1rem; background: #1f3a5f; color: #fff; }
+header a, header button { color: #fff; }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+main { max-width: 60rem; margin: 1rem auto; padding: 0 1rem; }
+[hidden] { display: none !important; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-bottom: 1rem; }
+#book-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.count { grid-column: 1 / -1; margin: 0; color: #555; }
+.card { border: 1px solid #ccc; border-radius: .5rem; padding: .75rem; }
+.card h3 { margin: 0 0 .25rem; }
+.price { font-weight: 700; }
+.error { color: #b00020; margin: .25rem 0 0; }
+.banner.error { border: 1px solid #b00020; padding: .5rem; border-radius: .25rem; }
+.field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; }
+.field input:not([type=checkbox]), .field textarea, .field select { padding: .4rem; }
+[aria-invalid=true] { border: 2px solid #b00020; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-bottom: 1px solid #ddd; padding: .5rem; text-align: left; }
+.qty { display: inline-block; min-width: 2rem; text-align: center; }
+a.button { display: inline-block; padding: .5rem 1rem; background: #1f3a5f; color: #fff; border-radius: .25rem; text-decoration: none; }
+#toasts { position: fixed; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+.toast { background: #222; color: #fff; padding: .6rem 1rem; border-radius: .25rem; }
