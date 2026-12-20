@@ -9,7 +9,7 @@ export class ProductsPage {
   readonly cartCount: Locator;
 
   constructor(private readonly page: Page) {
-    this.search = page.getByLabel('Search books');
+    this.search = page.getByRole('searchbox', { name: 'Search books' });   // the locator proposed by Pick locator (Task 1.6)
     this.sort = page.getByLabel('Sort by');
     this.inStockOnly = page.getByLabel('In stock only');
     this.cards = page.getByRole('article');

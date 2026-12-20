@@ -16,3 +16,8 @@ test('adding a book updates the cart count', async ({ productsPage }) => {
   await productsPage.addToCart('Dune');
   await expect(productsPage.cartCount).toHaveText('1');
 });
+
+test('search finds a book by its author', async ({ productsPage }) => {
+  await productsPage.search.fill('herbert');
+  await expect(productsPage.titles()).toHaveText(['Dune']);
+});
